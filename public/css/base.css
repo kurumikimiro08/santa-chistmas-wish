@@ -1,0 +1,63 @@
+@font-face{font-family:'Mali';font-weight:400;font-display:swap;src:url(../assets/fonts/mali-thai-400-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Mali';font-weight:400;font-display:swap;src:url(../assets/fonts/mali-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Mali';font-weight:600;font-display:swap;src:url(../assets/fonts/mali-thai-600-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Mali';font-weight:600;font-display:swap;src:url(../assets/fonts/mali-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Mitr';font-weight:400;font-display:swap;src:url(../assets/fonts/mitr-thai-400-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Mitr';font-weight:400;font-display:swap;src:url(../assets/fonts/mitr-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:'Mitr';font-weight:600;font-display:swap;src:url(../assets/fonts/mitr-thai-600-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Mitr';font-weight:600;font-display:swap;src:url(../assets/fonts/mitr-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+
+:root {
+  --ink: #0d1a3d;
+  --night: #1c3269;
+  --snow: #eef4ff;
+  --holly: #1f6f54;
+  --berry: #b92e48;
+  --candle: #ffd27a;
+  --paper: #fff8e8;
+  --text: #22305a;
+  --ui: 'Mitr', 'Noto Sans Thai', Tahoma, sans-serif;
+  --hand: 'Mali', 'Noto Sans Thai', Tahoma, sans-serif;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-soft: cubic-bezier(.45, .05, .25, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font-family: var(--ui); color: var(--snow); line-height: 1.6; overflow-x: hidden; min-height: 100vh; }
+html:has(body.is-locked), body.is-locked { overflow: hidden; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--candle); outline-offset: 3px; }
+h2:focus:not(:focus-visible), .reveal:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.noscript { position: fixed; inset: auto 16px 16px; z-index: 200; text-align: center; background: var(--paper); color: var(--text); padding: 12px; border-radius: 12px; }
+
+.btn {
+  min-height: 48px; padding: 10px 24px; border: 0; border-radius: 999px;
+  background: var(--berry); color: #fff; box-shadow: 0 4px 0 #7d1a2e;
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), opacity .2s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 0 #7d1a2e; }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #7d1a2e; }
+.btn:disabled { opacity: .65; }
+.btn--quiet { background: #e6ecfb; color: var(--text); box-shadow: 0 4px 0 #a9b6d9; }
+.btn--quiet:hover:not(:disabled) { box-shadow: 0 6px 0 #a9b6d9; }
+.btn--quiet:active:not(:disabled) { box-shadow: 0 1px 0 #a9b6d9; }
+
+.sound { position: fixed; z-index: 60; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); }
+.sound__toggle {
+  width: 48px; height: 48px; display: grid; place-items: center; margin-left: auto;
+  border-radius: 50%; border: 2px solid rgba(255, 210, 122, .7); background: rgba(13, 26, 61, .85); color: var(--candle);
+}
+.sound__toggle svg { width: 24px; height: 24px; }
+.sound__toggle.is-muted::after { content: ''; position: absolute; width: 30px; height: 3px; background: var(--snow); rotate: -45deg; border-radius: 2px; }
+.sound__panel {
+  margin-top: 8px; width: 230px; padding: 14px 16px; display: grid; gap: 10px;
+  background: var(--paper); color: var(--text); border-radius: 18px; box-shadow: 0 14px 40px rgba(3, 8, 25, .5);
+}
+.switch { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.switch input { width: 22px; height: 22px; accent-color: var(--holly); }
+.sound__volume { display: grid; font-size: .9rem; }
+.sound__volume input { width: 100%; height: 32px; accent-color: var(--holly); }

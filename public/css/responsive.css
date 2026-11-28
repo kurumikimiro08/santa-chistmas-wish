@@ -1,0 +1,51 @@
+/* แท็บเล็ตแนวตั้งและมือถือ: เครื่องมืออยู่บน กระดาษอยู่กลาง สีอยู่ล่าง */
+@media (max-width: 860px) {
+  .paint { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'tools' 'board' 'options'; gap: 10px; padding: 8px; }
+  .toolbar { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+  .tool { font-size: .68rem; }
+  .tool--history:first-of-type { margin-top: 0; }
+  .board { padding: 6px; }
+  .board__frame { width: min(100%, 640px); }
+  .options { gap: 10px; }
+  .size { grid-template-columns: minmax(0, 1fr) 56px 28px; }
+  .size label { grid-column: 1 / -1; }
+  .size input, .size__preview, .size output { grid-row: 2; }
+  .palette__grid { grid-template-columns: repeat(8, minmax(0, 48px)); justify-content: space-between; }
+}
+@media (max-width: 520px) {
+  .studio { padding-inline: 8px; }
+  /* เว้นขอบข้างให้ใช้นิ้วเลื่อนหน้าได้โดยไม่โดนกระดาษ */
+  .board { padding: 6px 14px; }
+  .palette__grid { gap: 6px; }
+  .confirm__actions .btn { width: 100%; }
+}
+/* หน้าต่างกว้างเกือบเต็มจอ: เว้นมุมขวาบนให้ปุ่มเสียง */
+@media (max-width: 1240px) {
+  .window__bar { padding-right: 66px; min-height: 56px; }
+}
+/* จอแคบแนวตั้ง: ย้ายพระจันทร์ไปมุมบน ไม่ให้ทับชื่อเว็บ */
+@media (max-width: 620px) {
+  .sky__moon { top: 14px; left: 18px; width: 40px; box-shadow: inset -9px 5px 0 0 #ffeab3; }
+}
+/* มือถือแนวนอน */
+@media (orientation: landscape) and (max-height: 520px) {
+  .home { min-height: 100svh; }
+  .home__title { top: 10px; font-size: 1.3rem; }
+  .home__tree { height: 74%; bottom: 14%; }
+  .home__slot { width: 128px; left: 74%; bottom: 14%; }
+  .layer--village svg { height: 110px; }
+  .paint { grid-template-columns: 118px minmax(0, 1fr) 160px; grid-template-areas: 'tools board options'; }
+  .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .tool { min-height: 52px; }
+  .tool--history:first-of-type { margin-top: 0; }
+  .board__frame { width: min(100%, calc(100svh - 92px)); }
+  .window__bar { min-height: 44px; padding-block: 6px; }
+  .paint { padding: 6px; }
+  .home__gifts { width: min(60vw, 430px); }
+  .home__slot { left: 76%; }
+  .studio { padding-top: 8px; }
+  .size { grid-template-columns: 1fr auto; }
+  .size input { grid-row: auto; grid-column: 1 / -1; }
+  .size__preview, .size output { grid-row: 3; }
+  .palette__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

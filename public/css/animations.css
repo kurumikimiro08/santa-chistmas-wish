@@ -1,0 +1,59 @@
+@keyframes twinkle { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
+.star { animation: twinkle var(--d, 4s) ease-in-out var(--delay, 0s) infinite both; }
+
+@keyframes glow { 0%, 100% { opacity: .55 } 50% { opacity: 1 } }
+.bulb { animation: glow var(--d, 2.6s) ease-in-out var(--delay, 0s) infinite; }
+.loading .bulb { opacity: 0; animation: none; transition: opacity .45s ease-out; }
+.loading .bulb.is-lit { opacity: 1; }
+.loading .sky-star { opacity: 0; transition: opacity 1.2s; }
+
+@keyframes breathe { 0%, 100% { transform: scale(1); opacity: .8 } 50% { transform: scale(1.12); opacity: 1 } }
+.tree-star { transform-box: fill-box; transform-origin: center; animation: breathe 3.6s ease-in-out infinite; }
+.window-light { animation: glow var(--d, 5s) ease-in-out var(--delay, 0s) infinite; }
+
+@keyframes beckon { 0%, 100% { translate: 0 0 } 50% { translate: 0 -8px } }
+@keyframes halo { 0%, 100% { opacity: .35; scale: .94 } 50% { opacity: .85; scale: 1.06 } }
+.envelope.is-waiting .envelope__body, .envelope.is-lifted .envelope__body { animation: beckon 3.2s ease-in-out infinite; }
+.envelope.is-waiting::before, .envelope.is-lifted::before { content: ''; position: absolute; inset: -34% -22%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 125, .75), transparent); animation: halo 3.2s ease-in-out infinite; }
+@keyframes seal-pulse { 0%, 100% { scale: 1 } 50% { scale: 1.1 } }
+.envelope.is-lifted .envelope__seal { animation: seal-pulse 1.7s ease-in-out infinite; }
+@keyframes seal-press { 30% { scale: .82 } 65% { scale: 1.16 } }
+.envelope.is-pressing .envelope__seal { animation: seal-press .55s var(--ease-out); }
+
+@keyframes paper-in { from { opacity: 0; transform: translateY(46px) scale(.9) } to { opacity: 1; transform: none } }
+.reading.is-entering .letter { animation: paper-in 1.4s var(--ease-out) both; }
+@keyframes ink-in { from { opacity: 0; transform: translateY(9px) } to { opacity: 1; transform: none } }
+.reading.is-entering .letter__to, .reading.is-entering .letter__body p { animation: ink-in 1s var(--ease-out) calc(.7s + var(--i, 0) * .38s) both; }
+@keyframes nod { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(6px) } }
+.reading__next { animation: nod 2.4s ease-in-out infinite; }
+
+/* กล่องของขวัญ: ปรากฏ > โยก > เปิดฝา > แสง > ของขวัญลอยขึ้น */
+.gb-box, .gb-lid, .gb-wobble, .gb-glow, .gb-rays, .gb-prize { transform-box: fill-box; }
+@keyframes box-in { from { opacity: 0; transform: translateY(40px) scale(.6) } to { opacity: 1; transform: none } }
+.reveal .gb-box { transform-origin: 50% 100%; animation: box-in 1.3s var(--ease-out) .3s both; }
+@keyframes wobble { 0%, 100% { transform: rotate(0) } 14% { transform: rotate(-4deg) } 28% { transform: rotate(4deg) } 42% { transform: rotate(-5deg) scale(1.02, .98) } 56% { transform: rotate(5deg) } 70% { transform: rotate(-2deg) } 84% { transform: rotate(1deg) } }
+.reveal .gb-wobble { transform-origin: 50% 100%; animation: wobble 1.8s ease-in-out 1.7s both; }
+@keyframes lid-open { 0% { transform: none } 18% { transform: translateY(6px) } 100% { transform: translate(104px, -150px) rotate(28deg) } }
+.reveal .gb-lid { transform-origin: 50% 50%; animation: lid-open 1.5s var(--ease-soft) 3.7s both; }
+@keyframes light-up { from { opacity: 0; transform: scale(.3) } to { opacity: 1; transform: scale(1) } }
+.reveal .gb-glow { transform-origin: 50% 50%; animation: light-up 1.4s var(--ease-out) 4s both; }
+@keyframes spin { from { rotate: 0deg } to { rotate: 360deg } }
+.reveal .gb-rays { transform-origin: 50% 50%; opacity: 0; animation: light-up 1.6s var(--ease-out) 4.2s both, spin 40s linear 4.2s infinite; }
+@keyframes prize-rise { from { opacity: 0; transform: translateY(110px) scale(.3) } to { opacity: 1; transform: translateY(-46px) scale(1) } }
+.reveal .gb-prize { transform-origin: 50% 50%; animation: prize-rise 2.2s var(--ease-out) 4.4s both; }
+.reveal { animation: fade-in 1s ease both; }
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+
+/* ลดการเคลื่อนไหว: คงลำดับเรื่องไว้ แต่ใช้การจางเข้าแทนการเคลื่อนที่ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal, .reading.is-entering .letter { animation: fade-in .8s ease both !important; animation-duration: .8s !important; }
+  .star, .bulb { opacity: 1; }
+  .reveal .gb-rays { opacity: 1; }
+  .layer { translate: none; }
+  .letter { translate: none; scale: none; opacity: 1; }
+  .window { translate: none; scale: none; opacity: 1; }
+  body.is-focusing .home__world { transform: none; }
+}
