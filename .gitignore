@@ -1,7 +1,4 @@
-node_modules/
+.DS_Store
+Thumbs.db
 .env
 .env.*
-!.env.example
-.vercel/
-test-results/
-.DS_Store
